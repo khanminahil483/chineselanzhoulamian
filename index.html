@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinese Lanzhou Lamian — Clifton, Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0A0A0A;
+    --parchment: #F2E8D5;
+    --red: #B82222;
+    --red-dark: #8B1A1A;
+    --gold: #C9A84C;
+    --steam: #FAFAF8;
+    --muted: #6B5F52;
+    --noodle: #D4A853;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--steam);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--steam); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(250,250,248,0.6); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--red); color: var(--steam);
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 60% 40%, #1a0a0a 0%, #0A0A0A 70%);
+  }
+
+  /* Steam particles */
+  .steam-container {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+    pointer-events: none; overflow: hidden;
+  }
+  .steam-line {
+    position: absolute; bottom: 0;
+    width: 2px; border-radius: 2px;
+    background: linear-gradient(to top, transparent, rgba(250,250,248,0.04), transparent);
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scaleX(1); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-400px) scaleX(2) translateX(20px); opacity: 0; }
+  }
+
+  /* Noodle SVG animation */
+  .noodle-canvas {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 900px; height: 900px; opacity: 0.06;
+    pointer-events: none;
+  }
+  .noodle-path {
+    fill: none; stroke: var(--noodle); stroke-width: 3; stroke-linecap: round;
+    stroke-dasharray: 1200; stroke-dashoffset: 1200;
+    animation: drawNoodle 3s ease-out forwards;
+  }
+  .noodle-path:nth-child(2) { animation-delay: 0.3s; stroke-width: 2; }
+  .noodle-path:nth-child(3) { animation-delay: 0.6s; stroke-width: 2.5; }
+  .noodle-path:nth-child(4) { animation-delay: 0.9s; stroke-width: 1.5; }
+  .noodle-path:nth-child(5) { animation-delay: 1.2s; stroke-width: 2; }
+
+  @keyframes drawNoodle {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Red accent bar */
+  .hero-accent {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--red), transparent);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 2rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 1rem;
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-chinese {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: rgba(250,250,248,0.08);
+    line-height: 1;
+    letter-spacing: 0.15em;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2em;
+  }
+  .hero-h1 em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(250,250,248,0.45); margin-top: 1.5rem; margin-bottom: 3rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: var(--steam);
+    padding: 1rem 2.5rem; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border-radius: 2px; transition: all 0.2s;
+    border: 1px solid var(--red);
+  }
+  .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+  .btn-outline {
+    background: transparent; color: var(--steam);
+    padding: 1rem 2.5rem; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border-radius: 2px; border: 1px solid rgba(250,250,248,0.25);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(250,250,248,0.3); animation: scrollPulse 2s ease-in-out infinite;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.8; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 3rem; }
+
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+
+  /* STORY / ABOUT */
+  .about { background: var(--parchment); color: var(--ink); }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .bowl-graphic {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1; font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .about-text h2 span { color: var(--red); }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85; color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-stats {
+    display: flex; gap: 3rem; margin-top: 2.5rem;
+    padding-top: 2.5rem; border-top: 1px solid rgba(10,10,10,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 900; line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.4rem;
+  }
+
+  /* NOODLE PULLING DEMONSTRATION */
+  .craft { background: var(--ink); position: relative; overflow: hidden; }
+  .craft-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+  .craft h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; margin-bottom: 1rem;
+  }
+  .craft h2 em { font-style: italic; color: var(--gold); }
+  .craft p {
+    font-size: 1rem; line-height: 1.8; color: rgba(250,250,248,0.55);
+    max-width: 600px; margin: 0 auto 4rem;
+  }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    margin-top: 4rem;
+  }
+  .step {
+    background: #111; padding: 3rem 2rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .step:hover { background: #161616; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: rgba(201,168,76,0.08);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 1.5rem; }
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin-bottom: 0.8rem;
+    color: var(--steam);
+  }
+  .step p { font-size: 0.88rem; line-height: 1.7; color: rgba(250,250,248,0.45); }
+  .step-border { border-left: 1px solid #1f1f1f; }
+
+  /* MENU HIGHLIGHTS */
+  .menu { background: var(--parchment); color: var(--ink); }
+  .menu-inner { max-width: 1200px; margin: 0 auto; }
+  .menu-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .menu-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 900; line-height: 1.05;
+  }
+  .menu-header a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--red); text-decoration: none;
+    border-bottom: 1px solid currentColor; padding-bottom: 2px;
+  }
+
+  .dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .dish {
+    position: relative; overflow: hidden; aspect-ratio: 3/4;
+    background: #1a1a1a; cursor: pointer;
+  }
+  .dish-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; transition: transform 0.5s ease;
+  }
+  .dish:hover .dish-bg { transform: scale(1.05); }
+  .dish-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.8rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .dish:hover .dish-overlay { opacity: 1; }
+  .dish-info {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem;
+    background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
+  }
+  .dish-name {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    color: var(--steam); font-weight: 700;
+  }
+  .dish-desc { font-size: 0.78rem; color: rgba(250,250,248,0.55); margin-top: 0.3rem; }
+  .dish-price {
+    font-size: 0.85rem; color: var(--gold); margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* TESTIMONIALS */
+  .reviews { background: var(--ink); }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+    margin-bottom: 3rem; text-align: center;
+  }
+  .reviews h2 em { font-style: italic; color: var(--gold); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .review-card {
+    background: #0f0f0f; border: 1px solid #1c1c1c;
+    padding: 2rem; border-radius: 2px;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(201,168,76,0.3); }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 3px; }
+  .review-text {
+    font-size: 0.95rem; line-height: 1.75;
+    color: rgba(250,250,248,0.65); font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .reviewer { font-size: 0.78rem; letter-spacing: 0.1em; color: rgba(250,250,248,0.3); }
+  .rating-badge {
+    display: flex; align-items: center; gap: 1.5rem;
+    justify-content: center; margin-top: 3rem;
+    padding: 2rem; border: 1px solid #1c1c1c;
+  }
+  .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900; color: var(--steam);
+  }
+  .rating-detail { font-size: 0.78rem; color: rgba(250,250,248,0.4); line-height: 1.6; }
+
+  /* LOCATION */
+  .location-section { background: var(--parchment); color: var(--ink); }
+  .location-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .location-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+    margin-bottom: 2rem; line-height: 1.1;
+  }
+  .info-row {
+    display: flex; gap: 1rem; padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+    align-items: flex-start;
+  }
+  .info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .info-label {
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.2rem;
+  }
+  .info-val { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
+  .info-val a { color: var(--red); text-decoration: none; }
+
+  .map-placeholder {
+    background: var(--ink); aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .map-pin-anim {
+    position: absolute;
+    animation: pinBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes pinBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .map-grid {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ORDER CTA */
+  .order-cta {
+    background: var(--red);
+    text-align: center; padding: 5rem 3rem;
+  }
+  .order-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900;
+    color: var(--steam); margin-bottom: 0.8rem;
+  }
+  .order-cta p { color: rgba(250,250,248,0.75); margin-bottom: 2.5rem; font-size: 1rem; }
+  .order-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--steam); color: var(--red);
+    padding: 1rem 2.5rem; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border-radius: 2px; font-weight: 600; transition: all 0.2s;
+  }
+  .btn-white:hover { background: #fff; }
+  .btn-outline-white {
+    background: transparent; color: var(--steam);
+    padding: 1rem 2.5rem; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: 1px solid rgba(250,250,248,0.4); border-radius: 2px; transition: all 0.2s;
+  }
+  .btn-outline-white:hover { border-color: var(--steam); }
+
+  /* FOOTER */
+  footer {
+    background: #060606;
+    padding: 3rem; text-align: center;
+    border-top: 1px solid #111;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .footer-chinese {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem; color: rgba(250,250,248,0.2);
+    letter-spacing: 0.3em; margin-bottom: 1.5rem;
+  }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(250,250,248,0.25); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    margin-top: 2rem; font-size: 0.72rem;
+    color: rgba(250,250,248,0.12); letter-spacing: 0.08em;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .about-inner, .location-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .steps { grid-template-columns: 1fr; }
+    .step-border { border-left: none; border-top: 1px solid #1f1f1f; }
+    .dishes { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .hero-chinese { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>LANZHOU </span>LAMIAN</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Visit Us</a></li>
+  </ul>
+  <a class="nav-cta" href="https://foodpanda.go.link/3Gbsj" target="_blank">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-accent"></div>
+
+  <!-- Background noodle lines -->
+  <svg class="noodle-canvas" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+    <path class="noodle-path" d="M 100 450 C 200 200, 400 700, 600 350 S 800 500 900 300"/>
+    <path class="noodle-path" d="M 50 550 C 150 300, 350 750, 550 400 S 750 550 900 400"/>
+    <path class="noodle-path" d="M 0 400 C 150 150, 350 650, 650 300 S 850 450 950 250"/>
+    <path class="noodle-path" d="M 80 500 C 200 280, 420 680, 620 380 S 800 520 900 380"/>
+    <path class="noodle-path" d="M 120 420 C 250 220, 430 660, 680 320 S 820 480 920 280"/>
+  </svg>
+
+  <!-- Steam -->
+  <div class="steam-container" id="steamContainer"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Clifton Block 2, Karachi</div>
+    <h1 class="hero-h1">
+      Hand-Pulled<br>
+      <em>Lamian</em>
+    </h1>
+    <p class="hero-sub">Authentic Chinese Halal · Since Day One · Fresh Every Bowl</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://foodpanda.go.link/3Gbsj" target="_blank">Order Delivery</a>
+      <a class="btn-outline" href="#menu">View Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <svg class="bowl-graphic" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bowl -->
+        <ellipse cx="200" cy="280" rx="160" ry="30" fill="#1a0a0a" opacity="0.08"/>
+        <path d="M 60 200 Q 80 310 200 330 Q 320 310 340 200 Z" fill="#0A0A0A"/>
+        <path d="M 60 200 Q 80 220 200 230 Q 320 220 340 200" fill="none" stroke="#B82222" stroke-width="3"/>
+        <!-- Broth -->
+        <ellipse cx="200" cy="205" rx="138" ry="25" fill="#8B4513" opacity="0.7"/>
+        <!-- Noodle swirls -->
+        <path d="M 140 200 C 160 180, 180 220, 200 200 S 240 180, 260 200" fill="none" stroke="#D4A853" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 130 210 C 155 190, 175 225, 200 210 S 240 190, 270 210" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <path d="M 150 215 C 170 195, 190 230, 210 215 S 250 195, 265 215" fill="none" stroke="#B8860B" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+        <!-- Garnish -->
+        <circle cx="170" cy="195" r="5" fill="#2d5a1b" opacity="0.8"/>
+        <circle cx="185" cy="198" r="4" fill="#2d5a1b" opacity="0.7"/>
+        <circle cx="230" cy="196" r="5" fill="#2d5a1b" opacity="0.8"/>
+        <!-- Chopsticks -->
+        <line x1="220" y1="120" x2="200" y2="210" stroke="#8B6914" stroke-width="3" stroke-linecap="round" transform="rotate(-10 210 165)"/>
+        <line x1="230" y1="120" x2="210" y2="210" stroke="#8B6914" stroke-width="3" stroke-linecap="round" transform="rotate(-5 220 165)"/>
+        <!-- Red border ring -->
+        <path d="M 60 200 Q 80 220 200 230 Q 320 220 340 200" fill="none" stroke="#8B1A1A" stroke-width="1.5" opacity="0.4"/>
+        <!-- Chinese characters on bowl -->
+        <text x="160" y="275" font-family="Noto Serif SC, serif" font-size="18" fill="rgba(250,240,220,0.4)" letter-spacing="8">拉面</text>
+      </svg>
+    </div>
+
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2>The Art of the <span>Pull</span></h2>
+      <p>Lanzhou Lamian brings one of China's most celebrated culinary traditions to Clifton — hand-pulled noodles stretched to silk-thread perfection, cooked fresh for every bowl.</p>
+      <p>Run by Chinese Muslim chefs, our kitchen follows the authentic Halal methods of Lanzhou's legendary beef noodle tradition. Each strand of lamian is pulled by hand using techniques refined over generations — never machine-made, never rushed.</p>
+      <p>From the rich braised beef broth to the perfectly balanced chili oil, every element of your bowl is made from scratch. We don't shortcut craft.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">4.2</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">97+</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Halal Certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT -->
+<section class="craft" id="craft">
+  <div class="craft-inner">
+    <p class="section-label">The Process</p>
+    <h2>Three Steps,<br><em>One Perfect Bowl</em></h2>
+    <p>Lamian noodles cannot be replicated by machine. The hand-pulling technique creates a texture and elasticity that is entirely unique — and that's what you taste in every bite.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🌾</div>
+        <h3>The Dough</h3>
+        <p>High-gluten flour is kneaded until perfectly supple, then rested to develop the gluten network that makes pulling possible.</p>
+      </div>
+      <div class="step step-border">
+        <div class="step-num">02</div>
+        <div class="step-icon">🙌</div>
+        <h3>The Pull</h3>
+        <p>Our chefs fold, stretch and pull the dough into hundreds of silky strands through muscle memory and rhythm built over years of practice.</p>
+      </div>
+      <div class="step step-border">
+        <div class="step-num">03</div>
+        <div class="step-icon">🍜</div>
+        <h3>The Bowl</h3>
+        <p>Noodles drop directly into your bowl — never pre-cooked, never reheated. Topped with slow-braised beef and our signature broth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <div>
+        <p class="section-label">Menu Highlights</p>
+        <h2>What We<br>Do Best</h2>
+      </div>
+      <a href="https://foodpanda.go.link/3Gbsj" target="_blank">Full Menu →</a>
+    </div>
+
+    <div class="dishes">
+      <div class="dish">
+        <div class="dish-bg" style="background:linear-gradient(135deg,#1a0808,#2d1010);">🍜</div>
+        <div class="dish-info">
+          <div class="dish-name">Beef Noodle Soup</div>
+          <div class="dish-desc">Hand-pulled lamian · slow-braised beef · rich bone broth</div>
+          <div class="dish-price">Rs 1,000 – 1,400</div>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="dish-bg" style="background:linear-gradient(135deg,#0a1a08,#102810);">🥜</div>
+        <div class="dish-info">
+          <div class="dish-name">Kung Pao</div>
+          <div class="dish-desc">Wok-tossed · peanuts · dried chilli · Sichuan peppercorn</div>
+          <div class="dish-price">Rs 1,100 – 1,600</div>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="dish-bg" style="background:linear-gradient(135deg,#1a1008,#2d2010);">🥩</div>
+        <div class="dish-info">
+          <div class="dish-name">Sesame Beef</div>
+          <div class="dish-desc">Crispy beef · toasted sesame · sweet soy glaze</div>
+          <div class="dish-price">Rs 1,200 – 1,800</div>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="dish-bg" style="background:linear-gradient(135deg,#08121a,#102030);">🐟</div>
+        <div class="dish-info">
+          <div class="dish-name">Braised Fish</div>
+          <div class="dish-desc">Whole fish · doubanjiang · ginger · spring onion</div>
+          <div class="dish-price">Rs 1,400 – 2,000</div>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="dish-bg" style="background:linear-gradient(135deg,#180a1a,#280a28);">🫕</div>
+        <div class="dish-info">
+          <div class="dish-name">Hot Pot Noodles</div>
+          <div class="dish-desc">Spicy broth · mixed meats · fresh lamian</div>
+          <div class="dish-price">Rs 1,200 – 1,700</div>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="dish-bg" style="background:linear-gradient(135deg,#0a180a,#102010);">🥢</div>
+        <div class="dish-info">
+          <div class="dish-name">Cold Sesame Noodles</div>
+          <div class="dish-desc">Chilled lamian · sesame paste · cucumber · chilli oil</div>
+          <div class="dish-price">Rs 900 – 1,300</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <p class="section-label" style="text-align:center;">Google Reviews</p>
+    <h2>What Karachi<br><em>Is Saying</em></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The beef noodle soup is absolutely incredible. The broth has this depth that you just can't find anywhere else in Karachi. Those hand-pulled noodles have the most satisfying chew."</p>
+        <div class="reviewer">GOOGLE REVIEW · CLIFTON</div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Finally, authentic Chinese Muslim food in Karachi. The kung pao is perfectly balanced — not too sweet, not just spicy. The portions are generous and the price is reasonable."</p>
+        <div class="reviewer">GOOGLE REVIEW · KARACHI</div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="stars">★★★★☆</div>
+        <p class="review-text">"Watched them pull the noodles fresh right in front of us. It's mesmerizing. The sesame beef is dangerously good. Only thing — go early or be prepared to wait during dinner rush."</p>
+        <div class="reviewer">GOOGLE REVIEW · DHA</div>
+      </div>
+    </div>
+    <div class="rating-badge reveal">
+      <div class="rating-num">4.2</div>
+      <div>
+        <div style="color:var(--gold);font-size:1.2rem;margin-bottom:0.3rem;">★★★★☆</div>
+        <div class="rating-detail">Based on 97 Google reviews<br>Updated regularly · Clifton Branch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="location-inner">
+    <div>
+      <p class="section-label">Find Us</p>
+      <h2>Come In,<br>Sit Down,<br>Slurp Loud.</h2>
+      <div style="margin-top:2rem;">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-val">Clifton Block 2, G&W Tower<br>Karachi, Sindh 07011</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Hours</div>
+            <div class="info-val">Open Daily · Until 11:30 PM</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Reservations & Orders</div>
+            <div class="info-val"><a href="tel:03363333224">0336 3333224</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">💳</div>
+          <div>
+            <div class="info-label">Price Range</div>
+            <div class="info-val">Rs 1,000 – 2,000 per person</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📱</div>
+          <div>
+            <div class="info-label">Order Online</div>
+            <div class="info-val"><a href="https://foodpanda.go.link/3Gbsj" target="_blank">Available on Foodpanda</a></div>
+          </div>
+        </div>
+        <div class="info-row" style="border-bottom:none;">
+          <div class="info-icon">📸</div>
+          <div>
+            <div class="info-label">Follow Us</div>
+            <div class="info-val"><a href="https://www.instagram.com/chineselanzhoulamian_2/" target="_blank">@chineselanzhoulamian_2</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <div style="text-align:center;z-index:1;position:relative;">
+          <div class="map-pin-anim" style="font-size:3rem;">📍</div>
+          <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(250,250,248,0.3);margin-top:1rem;">Clifton Block 2</div>
+        </div>
+      </div>
+      <a href="https://maps.google.com/?q=Chinese+Lanzhou+Lamian+Clifton+Karachi" target="_blank"
+         style="display:block;text-align:center;padding:1rem;background:#111;color:var(--gold);text-decoration:none;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;margin-top:2px;transition:background 0.2s;"
+         onmouseover="this.style.background='#161616'"
+         onmouseout="this.style.background='#111'">
+        Open in Google Maps →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-cta">
+  <h2>Hungry Right Now?</h2>
+  <p>Order pickup or delivery — fresh lamian at your door or ready at the counter.</p>
+  <div class="order-buttons">
+    <a class="btn-white" href="https://foodpanda.go.link/3Gbsj" target="_blank">Order on Foodpanda</a>
+    <a class="btn-outline-white" href="tel:03363333224">Call to Order</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CHINESE LANZHOU LAMIAN</div>
+  <div class="footer-chinese">兰州拉面</div>
+  <div class="footer-links">
+    <a href="#about">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#location">Visit Us</a>
+    <a href="https://www.instagram.com/chineselanzhoulamian_2/" target="_blank">Instagram</a>
+    <a href="https://foodpanda.go.link/3Gbsj" target="_blank">Foodpanda</a>
+  </div>
+  <div class="footer-copy">© 2026 Chinese Lanzhou Lamian · Clifton Block 2, Karachi · Authentic Chinese Halal Cuisine</div>
+</footer>
+
+<script>
+// Steam particles
+const container = document.getElementById('steamContainer');
+for (let i = 0; i < 20; i++) {
+  const el = document.createElement('div');
+  el.className = 'steam-line';
+  el.style.left = Math.random() * 100 + '%';
+  el.style.height = (80 + Math.random() * 120) + 'px';
+  el.style.animationDuration = (4 + Math.random() * 6) + 's';
+  el.style.animationDelay = (Math.random() * 8) + 's';
+  container.appendChild(el);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.borderBottomColor = 
+    window.scrollY > 50 ? 'rgba(201,168,76,0.25)' : 'rgba(201,168,76,0.15)';
+});
+</script>
+</body>
+</html>
